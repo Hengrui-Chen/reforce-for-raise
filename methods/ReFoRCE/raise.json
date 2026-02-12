@@ -1,0 +1,158 @@
+{
+    "agg-1": {
+        "idx": "agg-1",
+        "dataset": "european_football_2",
+        "question": "Which team from La Liga shows highest tendency to shoot with chances right-on-sight?",
+        "tag": "plan_agg"
+    },
+    "agg-2": {
+        "idx": "agg-2",
+        "dataset": "european_football_2",
+        "question": "Among all historical race records, which team's players exhibited more consistent tactics when starting an attack, FC Barcelona or Manchester United? Answer with the team name.",
+        "tag": "plan_agg"
+    },
+    "agg-3": {
+        "idx": "agg-3",
+        "dataset": "debit_card_specializing",
+        "question": "What is the difference in gas consumption between customers who pay using the currency of the Czech Republic and who pay the currency of European Union in 2012, to the nearest integer?",
+        "tag": "plan_agg"
+    },
+    "agg-4": {
+        "idx": "agg-4",
+        "dataset": "formula_1",
+        "question": "What is the name of the track that witnessed the least fighting for position from a start-to-finish perspective during Grand Prix races?",
+        "tag": "plan_agg"
+    },
+    "agg-5": {
+        "idx": "agg-5",
+        "dataset": "formula_1",
+        "question": "What is the name of the track that witnessed the least performance difference among constructors' best efforts during 2011 Grand Prix races?",
+        "tag": "plan_agg"
+    },
+    "sort-1": {
+        "idx": "sort-1",
+        "dataset": "california_schools",
+        "question": "Find the county name where the school third closest to CA-Oregon border is located in.",
+        "tag": "plan_sort"
+    },
+    "sort-2": {
+        "idx": "sort-2",
+        "dataset": "formula_1",
+        "question": "Find the nationality of the driver who made the third slowest lap in 2010 Monaco GP.",
+        "tag": "plan_sort"
+    },
+    "sort-3": {
+        "idx": "sort-3",
+        "dataset": "codebase_community",
+        "question": "List the the top 5 post names (if not empty) with the most longevity.",
+        "tag": "plan_sort"
+    },
+    "sort-4": {
+        "idx": "sort-4",
+        "dataset": "european_football_2",
+        "question": "Find the name of the team who defended the most goals at home ground.",
+        "tag": "plan_sort"
+    },
+    "sort-5": {
+        "idx": "sort-5",
+        "dataset": "formula_1",
+        "question": "What is the location of the most recent race Michael Schumacher has participated in?",
+        "tag": "plan_sort"
+    },
+    "nc-1": {
+        "idx": "nc-1",
+        "dataset": "european_football_2",
+        "question": "Please list the league from the country which is landlocked.",
+        "tag": "plan_nc"
+    },
+    "nc-2": {
+        "idx": "nc-2",
+        "dataset": "formula_1",
+        "question": "What is the pole-to-win rate (in percentage) for Sebastian Vettel in the 2012 season?",
+        "tag": "plan_nc"
+    },
+    "nc-3": {
+        "idx": "nc-3",
+        "dataset": "formula_1",
+        "question": "Of the constructors that have been Grand Prix winners in 2008, whose logo looks most like Secretariat?",
+        "tag": "plan_nc"
+    },
+    "nc-4": {
+        "idx": "nc-4",
+        "dataset": "formula_1",
+        "question": "Please list the race names where the tracks are built by sea in season 2010.",
+        "tag": "plan_nc"
+    },
+    "nc-5": {
+        "idx": "nc-5",
+        "dataset": "california_schools",
+        "question": "How many test takers are there at the school/s in a county with population over 2 million?",
+        "tag": "plan_nc"
+    },
+    "pred-1": {
+        "idx": "pred-1",
+        "dataset": "california_schools",
+        "question": "Among the schools with the average score in Math over 560 in the SAT test, how many schools are in counties in the bay area?",
+        "tag": "plan_nc"
+    },
+    "pred-2": {
+        "idx": "pred-2",
+        "dataset": "california_schools",
+        "question": "What is the grade span offered in the school with the highest longitude in cities in that are part of the 'Silicon Valley' region?",
+        "tag": "plan_nc"
+    },
+    "pred-3": {
+        "idx": "pred-3",
+        "dataset": "european_football_2",
+        "question": "List the football player with a birthyear of 1970 who is an Aquarius",
+        "tag": "plan_nc"
+    },
+    "pred-4": {
+        "idx": "pred-4",
+        "dataset": "european_football_2",
+        "question": "How many matches in the 2008/2009 season were held in countries where French is an official language?",
+        "tag": "plan_nc"
+    },
+    "pred-5": {
+        "idx": "pred-5",
+        "dataset": "california_schools",
+        "question": "What is the total number of schools whose total SAT scores are greater or equal to 1500 whose mailing city is the county seat of Lake County, California?",
+        "tag": "plan_nc"
+    },
+    "pred-6": {
+        "idx": "pred-6",
+        "dataset": "european_football_2",
+        "question": "How many players were born after the year of the 14th FIFA World Cup?",
+        "tag": "plan_nc"
+    },
+    "ct-1": {
+        "idx": "ct-1",
+        "dataset": "formula_1",
+        "question": "What is the exact local time (24-hour format) for people living in New York City to watch the start of the 2011 Abu Dhabi Grand Prix?",
+        "tag": "plan_ct"
+    },
+    "ct-2": {
+        "idx": "ct-2",
+        "dataset": "codebase_community",
+        "question": "Out of users that have obtained at least 200 badges, list all display names that follow the conventional real English fullname format.",
+        "tag": "plan_ct"
+    },
+    "ct-3": {
+        "idx": "ct-3",
+        "dataset": "california_schools",
+        "question": "Find the closest distance in kilometers between the schools to Tropic of Cancer, rounded to 2 decimal places.",
+        "tag": "plan_ct"
+    },
+    "ct-4": {
+        "idx": "ct-4",
+        "dataset": "codebase_community",
+        "question": "Of the posts with views above 80000, how many are tagged to the R programming language?",
+        "tag": "plan_ct"
+    },
+    "ct-5": {
+        "idx": "ct-5",
+        "dataset": "debit_card_specializing",
+        "question": "What is the total price in USD for transactions taken place in the gas station in Czech (CZE) with prices over 1000 Czech koruna?",
+        "tag": "plan_ct"
+    }
+}

@@ -23,7 +23,8 @@ class BaseChat(ABC):
                 print(f"max_try: {max_try}, exception: {e}")
                 continue
             code_blocks = extract_all_blocks(response, code_format)
-        if max_try == 0 or code_blocks == []:
+        if max_try == 0 and code_blocks == []:
+            # or? and?
             print(f"get_model_response() exit, max_try: {max_try}, code_blocks: {code_blocks}")
             sys.exit(0)
         return code_blocks
@@ -71,7 +72,9 @@ class GPTChat(BaseChat):
                     api_key=os.environ.get("DS_API_KEY"),
                 )
             else:
-                self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+                self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"),
+                                     base_url='https://openrouter.ai/api/v1'
+                                     )
         else:
             if model in ["o1-preview", "o1-mini", "o3", "o4-mini"]:
                 version = "2024-12-01-preview"
@@ -88,6 +91,7 @@ class GPTChat(BaseChat):
 
     def get_response(self, prompt) -> str:
         self.messages.append({"role": "user", "content": prompt})
+        # print("##prompt:"+prompt+"##---------\n \n")
         if self.model == "o3-pro":
             response = self.client.responses.create(
                 model=self.model,
@@ -97,6 +101,10 @@ class GPTChat(BaseChat):
             main_content = response.output_text
         else:
             response = self.client.chat.completions.create(
+                # extra_headers={
+                #     "HTTP-Referer": "<YOUR_SITE_URL>", # Optional. Site URL for rankings on openrouter.ai.
+                #     "X-Title": "<YOUR_SITE_NAME>", # Optional. Site title for rankings on openrouter.ai.
+                # },
                 model=self.model,
                 messages=self.messages,
                 temperature=self.temperature

@@ -1,0 +1,5 @@
+id,parent,notused,detail
+4,0,216,SCAN pa
+6,0,46,SEARCH p USING INDEX sqlite_autoindex_Player_1 (player_api_id=?)
+16,0,0,CORRELATED SCALAR SUBQUERY 1
+21,16,216,SEARCH Player_Attributes

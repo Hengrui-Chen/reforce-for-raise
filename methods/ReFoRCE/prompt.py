@@ -110,16 +110,16 @@ class Prompts:
         return f"Input sql:\n{sql}\nThe error information is:\n" + str(error) + "\nPlease correct it based on previous context and output the thinking process with only one sql query in ```sql\n--Description: \n``` format. Don't just analyze without SQL or output several SQLs.\n"
 
     def get_self_refine_prompt(self, table_info, task, pre_info, question, api, format_csv, table_struct, omnisql_format_pth=None):
-        if omnisql_format_pth:
-            if task == "lite":
-                return omni_sql_input_prompt_template.format(
-                    db_engine = "SQLite",
-                    db_details = table_info,
-                    question = question
-                )
-            elif task in ["BIRD", "spider"]:
-                ce = "Some few-shot examples after column exploration may be helpful:\n" + pre_info if pre_info else ""
-                return table_info + "\n" + ce
+        # if omnisql_format_pth:
+        #     if task == "lite":
+        #         return omni_sql_input_prompt_template.format(
+        #             db_engine = "SQLite",
+        #             db_details = table_info,
+        #             question = question
+        #         )
+        #     elif task in ["BIRD", "spider"]:
+        #         ce = "Some few-shot examples after column exploration may be helpful:\n" + pre_info if pre_info else ""
+        #         return table_info + "\n" + ce
         refine_prompt = table_info + "\n"
         # refine_prompt += "Begin Exploring Related Columns\n" + response_pre_txt + "\nRefined SQLs and results:\n" + pre_info + "End Exploring Related Columns\n" if pre_info else ""
         refine_prompt += "Some few-shot examples after column exploration may be helpful:\n" + pre_info if pre_info else ""

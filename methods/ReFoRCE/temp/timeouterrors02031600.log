@@ -1,0 +1,257 @@
+##ERROR## SELECT p.player_name, pa.overall_rating, pa.potential
+FROM Player p
+JOIN Player_Attributes pa ON p.player_fifa_api_id = pa.player_fifa_api_id
+WHERE pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_fifa_api_id = p.player_fifa_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-agg-2/1result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT P.player_name, PA.overall_rating, PA.date
+FROM Player P
+JOIN Player_Attributes PA ON P.player_api_id = PA.player_api_id
+WHERE PA.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = P.player_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-agg-1/0result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT 
+    P.player_name, 
+    PA.date, 
+    PA.overall_rating, 
+    PA.potential
+FROM 
+    Player P
+JOIN 
+    Player_Attributes PA ON P.player_api_id = PA.player_api_id
+WHERE 
+    PA.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = P.player_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-sort-4/6result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating
+FROM Player p
+JOIN Player_Attributes pa ON p.player_fifa_api_id = pa.player_fifa_api_id
+WHERE pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_fifa_api_id = p.player_fifa_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-agg-2/4result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating
+FROM Player p
+JOIN Player_Attributes pa ON p.player_fifa_api_id = pa.player_fifa_api_id
+WHERE pa.date = (
+    SELECT MAX(date)
+    FROM Player_Attributes
+    WHERE player_fifa_api_id = p.player_fifa_api_id
+); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-sort-4/0result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating
+FROM Player p
+JOIN Player_Attributes pa ON p.player_fifa_api_id = pa.player_fifa_api_id
+WHERE pa.date = (
+    SELECT MAX(date) 
+    FROM Player_Attributes 
+    WHERE player_fifa_api_id = p.player_fifa_api_id
+); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-sort-4/2result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT P.player_name, PA.overall_rating, PA.potential, T.team_long_name
+FROM Player AS P
+JOIN Player_Attributes AS PA ON P.player_fifa_api_id = PA.player_fifa_api_id
+JOIN Team AS T ON P.player_api_id = T.team_api_id
+WHERE PA.date = (SELECT MAX(PA2.date) FROM Player_Attributes AS PA2 WHERE PA2.player_fifa_api_id = PA.player_fifa_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-pred-3/4result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT 
+    P.player_name,
+    AVG(PA.overall_rating) AS avg_rating
+FROM 
+    Player P
+JOIN 
+    Player_Attributes PA ON P.player_api_id = PA.player_api_id
+JOIN 
+    Match M ON M.home_player_1 = P.player_api_id OR 
+               M.home_player_2 = P.player_api_id OR 
+               M.home_player_3 = P.player_api_id OR 
+               M.home_player_4 = P.player_api_id OR 
+               M.home_player_5 = P.player_api_id OR 
+               M.home_player_6 = P.player_api_id OR 
+               M.home_player_7 = P.player_api_id OR 
+               M.home_player_8 = P.player_api_id OR 
+               M.home_player_9 = P.player_api_id OR 
+               M.home_player_10 = P.player_api_id OR 
+               M.home_player_11 = P.player_api_id OR 
+               M.away_player_1 = P.player_api_id OR 
+               M.away_player_2 = P.player_api_id OR 
+               M.away_player_3 = P.player_api_id OR 
+               M.away_player_4 = P.player_api_id OR 
+               M.away_player_5 = P.player_api_id OR 
+               M.away_player_6 = P.player_api_id OR 
+               M.away_player_7 = P.player_api_id OR 
+               M.away_player_8 = P.player_api_id OR 
+               M.away_player_9 = P.player_api_id OR 
+               M.away_player_10 = P.player_api_id OR 
+               M.away_player_11 = P.player_api_id
+JOIN 
+    League L ON M.league_id = L.id
+WHERE 
+    L.name = 'England Premier League'
+GROUP BY 
+    P.player_name; Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-pred-3/0result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating, pa.potential
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = p.player_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-pred-3/1result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT t.team_long_name, AVG(pa.overall_rating) AS average_overall_rating
+FROM Team t
+JOIN Player p ON p.player_api_id IN (
+    SELECT pa.player_api_id 
+    FROM Player_Attributes pa 
+    WHERE pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = p.player_api_id)
+)
+JOIN Player_Attributes pa ON p.player_fifa_api_id = pa.player_fifa_api_id
+GROUP BY t.team_long_name
+ORDER BY average_overall_rating DESC; Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-074748/local-pred-6/6result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating 
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE pa.date = (SELECT MAX(date) 
+                 FROM Player_Attributes 
+                 WHERE player_api_id = p.player_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-nc-1/6result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT P.player_name, PA.overall_rating
+FROM Player P
+JOIN Player_Attributes PA ON P.player_api_id = PA.player_api_id
+WHERE PA.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = P.player_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-agg-2/0result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE pa.date IN (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = p.player_api_id)
+ORDER BY p.player_name; Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-nc-1/6result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.date, pa.overall_rating 
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_api_id = p.player_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-sort-4/5result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+ORDER BY pa.date DESC
+LIMIT 10; Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-nc-1/6result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating, pa.potential, pa.date
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE pa.date = (
+    SELECT MAX(date)
+    FROM Player_Attributes
+    WHERE player_api_id = p.player_api_id
+); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-sort-4/3result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE p.player_api_id = 505942
+ORDER BY pa.date DESC
+LIMIT 1; Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-nc-1/6result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT P.player_name, PA.overall_rating, PA.potential
+FROM Player P
+JOIN Player_Attributes PA ON P.player_fifa_api_id = PA.player_fifa_api_id
+WHERE PA.date = (
+    SELECT MAX(date)
+    FROM Player_Attributes
+    WHERE player_fifa_api_id = P.player_fifa_api_id
+); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-agg-2/2result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT player_name, overall_rating 
+FROM Player 
+LIMIT 10; Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-nc-1/6result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating 
+FROM Player p 
+JOIN Player_Attributes pa ON p.player_fifa_api_id = pa.player_fifa_api_id 
+WHERE pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_fifa_api_id = p.player_fifa_api_id); Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-pred-4/5result.csv
+max_len: 30000
+--------
+ 
+##ERROR## SELECT p.player_name, pa.overall_rating 
+FROM Player p 
+JOIN Player_Attributes pa ON p.player_fifa_api_id = pa.player_fifa_api_id
+WHERE pa.date = (SELECT MAX(date) FROM Player_Attributes WHERE player_fifa_api_id = p.player_fifa_api_id)
+ORDER BY p.player_name; Timed out
+sqlite_path: /home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite
+save_path: /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/output/openai/gpt-4o-mini-BIRD-log-20260203-080420/local-pred-4/5result.csv
+max_len: 30000
+--------
+ 

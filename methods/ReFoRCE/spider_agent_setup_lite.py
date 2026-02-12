@@ -4,10 +4,12 @@ import shutil
 import zipfile
 import argparse
 
-JSONL_PATH = '../../spider2-lite/spider2-lite.jsonl'
+# JSONL_PATH = '../../spider2-lite/spider2-lite.jsonl'
+JSONL_PATH = '/home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/raise2.jsonl'
 DATABASE_PATH_BQ = '../../spider2-lite/resource/databases/bigquery/'
 DATABASE_PATH_SF = '../../spider2-lite/resource/databases/snowflake/'
-DATABASE_PATH_SQLITE = '../../spider2-lite/resource/databases/spider2-localdb/'
+# DATABASE_PATH_SQLITE = '../../spider2-lite/resource/databases/spider2-localdb/'
+DATABASE_PATH_SQLITE = '/home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases'
 DOCUMENT_PATH = '../../spider2-lite/resource/documents'
 
 
@@ -101,9 +103,9 @@ def add_agent_setting():
         example_path = os.path.join(agent_dir_path, f"{instance_id}")
         if not os.path.exists(example_path):
             os.makedirs(example_path)
-        external_knowledge = example['external_knowledge']
-        if external_knowledge != None and external_knowledge != " ":
-            shutil.copy(os.path.join(DOCUMENT_PATH, external_knowledge), example_path)
+        # external_knowledge = example['external_knowledge']
+        # if external_knowledge != None and external_knowledge != " ":
+        #     shutil.copy(os.path.join(DOCUMENT_PATH, external_knowledge), example_path)
 
 
     for example in examples_lite:
@@ -134,10 +136,10 @@ def add_agent_setting():
             shutil.copytree(src_folder, dest_folder, dirs_exist_ok=True)
 
         elif instance_id.startswith('local'):
-            db_id = example['db']
+            db_id = example['db_id']
             example_folder = f'{args.example_folder}/{instance_id}'
             dest_path = os.path.join(example_folder, f"{db_id}.sqlite")
-            db_path = os.path.join(DATABASE_PATH_SQLITE, f"{db_id}.sqlite")
+            db_path = os.path.join(DATABASE_PATH_SQLITE, db_id, f"{db_id}.sqlite")
             shutil.copy(db_path, dest_path)
 
 

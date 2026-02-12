@@ -1,0 +1,132 @@
+[
+  {
+    "instance_id": "local-agg-1",
+    "db_id": "european_football_2",
+    "question": "Which team from La Liga shows highest tendency to shoot with chances right-on-sight?"
+  },
+  {
+    "instance_id": "local-agg-2",
+    "db_id": "european_football_2",
+    "question": "Among all historical race records, which team's players exhibited more consistent tactics when starting an attack, FC Barcelona or Manchester United? Answer with the team name."
+  },
+  {
+    "instance_id": "local-agg-3",
+    "db_id": "debit_card_specializing",
+    "question": "What is the difference in gas consumption between customers who pay using the currency of the Czech Republic and who pay the currency of European Union in 2012, to the nearest integer?"
+  },
+  {
+    "instance_id": "local-agg-4",
+    "db_id": "formula_1",
+    "question": "What is the name of the track that witnessed the least fighting for position from a start-to-finish perspective during Grand Prix races?"
+  },
+  {
+    "instance_id": "local-agg-5",
+    "db_id": "formula_1",
+    "question": "What is the name of the track that witnessed the least performance difference among constructors' best efforts during 2011 Grand Prix races?"
+  },
+  {
+    "instance_id": "local-sort-1",
+    "db_id": "california_schools",
+    "question": "Find the county name where the school third closest to CA-Oregon border is located in."
+  },
+  {
+    "instance_id": "local-sort-2",
+    "db_id": "formula_1",
+    "question": "Find the nationality of the driver who made the third slowest lap in 2010 Monaco GP."
+  },
+  {
+    "instance_id": "local-sort-3",
+    "db_id": "codebase_community",
+    "question": "List the the top 5 post names (if not empty) with the most longevity."
+  },
+  {
+    "instance_id": "local-sort-4",
+    "db_id": "european_football_2",
+    "question": "Find the name of the team who defended the most goals at home ground."
+  },
+  {
+    "instance_id": "local-sort-5",
+    "db_id": "formula_1",
+    "question": "What is the location of the most recent race Michael Schumacher has participated in?"
+  },
+  {
+    "instance_id": "local-nc-1",
+    "db_id": "european_football_2",
+    "question": "Please list the league from the country which is landlocked."
+  },
+  {
+    "instance_id": "local-nc-2",
+    "db_id": "formula_1",
+    "question": "What is the pole-to-win rate (in percentage) for Sebastian Vettel in the 2012 season?"
+  },
+  {
+    "instance_id": "local-nc-3",
+    "db_id": "formula_1",
+    "question": "Of the constructors that have been Grand Prix winners in 2008, whose logo looks most like Secretariat?"
+  },
+  {
+    "instance_id": "local-nc-4",
+    "db_id": "formula_1",
+    "question": "Please list the race names where the tracks are built by sea in season 2010."
+  },
+  {
+    "instance_id": "local-nc-5",
+    "db_id": "california_schools",
+    "question": "How many test takers are there at the school/s in a county with population over 2 million?"
+  },
+  {
+    "instance_id": "local-pred-1",
+    "db_id": "california_schools",
+    "question": "Among the schools with the average score in Math over 560 in the SAT test, how many schools are in counties in the bay area?"
+  },
+  {
+    "instance_id": "local-pred-2",
+    "db_id": "california_schools",
+    "question": "What is the grade span offered in the school with the highest longitude in cities in that are part of the 'Silicon Valley' region?"
+  },
+  {
+    "instance_id": "local-pred-3",
+    "db_id": "european_football_2",
+    "question": "List the football player with a birthyear of 1970 who is an Aquarius"
+  },
+  {
+    "instance_id": "local-pred-4",
+    "db_id": "european_football_2",
+    "question": "How many matches in the 2008/2009 season were held in countries where French is an official language?"
+  },
+  {
+    "instance_id": "local-pred-5",
+    "db_id": "california_schools",
+    "question": "What is the total number of schools whose total SAT scores are greater or equal to 1500 whose mailing city is the county seat of Lake County, California?"
+  },
+  {
+    "instance_id": "local-pred-6",
+    "db_id": "european_football_2",
+    "question": "How many players were born after the year of the 14th FIFA World Cup?"
+  },
+  {
+    "instance_id": "local-ct-1",
+    "db_id": "formula_1",
+    "question": "What is the exact local time (24-hour format) for people living in New York City to watch the start of the 2011 Abu Dhabi Grand Prix?"
+  },
+  {
+    "instance_id": "local-ct-2",
+    "db_id": "codebase_community",
+    "question": "Out of users that have obtained at least 200 badges, list all display names that follow the conventional real English fullname format."
+  },
+  {
+    "instance_id": "local-ct-3",
+    "db_id": "california_schools",
+    "question": "Find the closest distance in kilometers between the schools to Tropic of Cancer, rounded to 2 decimal places."
+  },
+  {
+    "instance_id": "local-ct-4",
+    "db_id": "codebase_community",
+    "question": "Of the posts with views above 80000, how many are tagged to the R programming language?"
+  },
+  {
+    "instance_id": "local-ct-5",
+    "db_id": "debit_card_specializing",
+    "question": "What is the total price in USD for transactions taken place in the gas station in Czech (CZE) with prices over 1000 Czech koruna?"
+  }
+]

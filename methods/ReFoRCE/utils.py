@@ -218,7 +218,8 @@ def get_sqlite_path(db_path="", sql_data=None, db_id=None, task=None):
             local_db_pth = "../../spider2-lite/resource/databases/spider2-localdb"
             return os.path.join(local_db_pth, db_id+".sqlite")
         elif task == "BIRD":
-            local_db_pth = "../../data/BIRD/dev_databases"
+            # local_db_pth = "../../data/BIRD/dev_databases"
+            local_db_pth = "/home/hengrui/Cool_Name_For_Project/minidev/MINIDEV/dev_databases"
             return os.path.join(local_db_pth, db_id, db_id+".sqlite")
         elif task == "spider":
             local_db_pth = "../../data/spider/test_database"

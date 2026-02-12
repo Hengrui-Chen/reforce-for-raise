@@ -10,7 +10,17 @@ from sql import SqlEnv
 import time
 import json
 
+import faulthandler, signal, sys
+faulthandler.enable(all_threads=True)
+
+def dump(sig, frame):
+    faulthandler.dump_traceback(file=sys.stderr, all_threads=True)
+
+signal.signal(signal.SIGUSR1, dump)
+
+
 def execute(question, table_info, args, csv_save_path, log_save_path, sql_save_path, search_directory, format_csv, sql_data):
+    # (optional) redo SQL → (optional) prep exploration → generate SQL → save sql/csv/log.
     db_id = None
     if full_db_id:
         db_id = full_db_id[sql_data]
@@ -72,6 +82,7 @@ def execute(question, table_info, args, csv_save_path, log_save_path, sql_save_p
         agent.self_refine(args, logger, question, format_csv, table_struct, table_info, response_pre_txt, pre_info, csv_save_path, sql_save_path, task=args.task)
     elif args.generation_model:
         agent.gen(args, logger, question, format_csv, table_struct, table_info, response_pre_txt, pre_info, csv_save_path, sql_save_path, task=args.task)
+    # agent.gen(args, logger, question, format_csv, table_struct, table_info, response_pre_txt, pre_info, csv_save_path, sql_save_path, task=args.task)
     if args.generation_model:
         agent.sql_env.close_db()
     
@@ -92,7 +103,7 @@ def process_sql_data(sql_data):
     search_directory = os.path.join(args.output_path, sql_data)
 
     # Create agent object
-    agent_format = REFORCE(args.db_path, sql_data, search_directory, prompt_all)
+    agent_format = REFORCE(args.db_path, sql_data, search_directory, prompt_all, db_id=full_db_id.get(sql_data, None), task=args.task)
     
     # Create the directory if it does not exist
     if not os.path.exists(search_directory):
@@ -104,6 +115,7 @@ def process_sql_data(sql_data):
     
     if args.overwrite_unfinished:
         if not os.path.exists(agent_format.complete_sql_save_path):
+            # not found result.sql file:
             for filename in os.listdir(search_directory):
                 filepath = os.path.join(search_directory, filename)
                 if os.path.isfile(filepath):
@@ -120,15 +132,15 @@ def process_sql_data(sql_data):
         if not sql_data.startswith("local"):
             return
 
-    # Get BIRD gold res
-    if args.task in ["BIRD", "spider"]:
-        os.makedirs(args.gold_result_path, exist_ok=True)
-        gold_pth = os.path.join(args.gold_result_path, sql_data+".csv")
-        if not os.path.exists(gold_pth):
-            sql_env = SqlEnv()
-            res = sql_env.execute_sql_api(full_gold_sql[sql_data], sql_data, gold_pth, sqlite_path=get_sqlite_path(args.db_path, sql_data, full_db_id[sql_data], args.task), timeout=1200)
-            if res != "0":
-                print(sql_data, res)
+    # # Get BIRD gold res
+    # if args.task in ["BIRD", "spider"]:
+    #     os.makedirs(args.gold_result_path, exist_ok=True)
+    #     gold_pth = os.path.join(args.gold_result_path, sql_data+".csv")
+    #     if not os.path.exists(gold_pth):
+    #         sql_env = SqlEnv()
+    #         res = sql_env.execute_sql_api(full_gold_sql[sql_data], sql_data, gold_pth, sqlite_path=get_sqlite_path(args.db_path, sql_data, full_db_id[sql_data], args.task), timeout=1200)
+    #         if res != "0":
+    #             print(sql_data, res)
 
     # Get table information
     table_info = get_table_info(args.db_path, sql_data, agent_format.api, clear_des=True, full_tb_info=full_tb_info)
@@ -190,6 +202,7 @@ def process_sql_data(sql_data):
                 os.remove(os.path.join(search_directory, "result.csv"))
         if "result.sql" not in os.listdir(search_directory):
             if any(file.endswith('.sql') for file in os.listdir(search_directory) if os.path.isfile(os.path.join(search_directory, file))):
+                # If there exists at least one regular file (not a directory) in search_directory whose filename ends with .sql.
                 # After all processes have completed, perform the vote result
                 agent_format.vote_result(search_directory, args, sql_paths, table_info, question)
             else:
@@ -249,8 +262,10 @@ if __name__ == '__main__':
     full_gold_sql = {}
     if args.omnisql_format_pth:
         if args.subtask == "sqlite":
+            # /home/hengrui/reforce/ReFoRCE/methods/ReFoRCE/raise2.json
             with open(args.omnisql_format_pth) as f:
                 data = json.load(f)
+            print(f"Load omnisql data from {args.omnisql_format_pth}, total {len(data)} examples")
             dictionaries = []
             task_dict = {}
             full_tb_info = {}
@@ -259,7 +274,7 @@ if __name__ == '__main__':
                 if example["instance_id"].startswith("local"):
                     dictionaries.append(example["instance_id"])
                     task_dict[example["instance_id"]] = example["question"]
-                    full_tb_info[example["instance_id"]] = example["db_desc"]
+                    # full_tb_info[example["instance_id"]] = example["db_desc"]
                     full_db_id[example["instance_id"]] = example["db_id"]
         elif args.task in ["BIRD", "spider"]:
             with open(args.omnisql_format_pth) as f:

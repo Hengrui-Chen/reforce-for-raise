@@ -279,15 +279,16 @@ if __name__ == '__main__':
     parser.add_argument('--gold_sql_pth', type=str, default=None)
     parser.add_argument('--threshold', type=int, default=200000)
     args = parser.parse_args()
+    
+    dictionaries, task_dict = get_dictionary(args.db_path, args.task)
 
     if args.linked_json_pth is not None and not os.path.exists(args.linked_json_pth):
         if args.linking_method == "naive":
             gold_tb = args.gold_tb_pth
-            with open(gold_tb) as f:
-                gold = [json.loads(i) for i in f]
+            # with open(gold_tb) as f:
+            #     gold = [json.loads(i) for i in f]
 
             ask_model_sl(args.db_path, args.linked_json_pth)
 
-            compute_metrics_sl(args.linked_json_pth, args.db_path, args.threshold)
-    dictionaries, task_dict = get_dictionary(args.db_path, args.task)
+            # compute_metrics_sl(args.linked_json_pth, args.db_path, args.threshold)
     reduce_ddl(args.db_path, dictionaries, args.linked_json_pth, args.clear_long_eg_des, args.reduce_col, args.linking_method, args.threshold)

@@ -1,0 +1,17 @@
+[
+  {
+    "instance_id": "local-agg-3",
+    "db_id": "debit_card_specializing",
+    "question": "What is the difference in gas consumption between customers who pay using the currency of the Czech Republic and who pay the currency of European Union in 2012, to the nearest integer?"
+  },
+  {
+    "instance_id": "local-agg-4",
+    "db_id": "formula_1",
+    "question": "What is the name of the track that witnessed the least fighting for position from a start-to-finish perspective during Grand Prix races?"
+  },
+  {
+    "instance_id": "local-sort-4",
+    "db_id": "european_football_2",
+    "question": "Find the name of the team who defended the most goals at home ground."
+  }
+]

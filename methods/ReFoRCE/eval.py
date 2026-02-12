@@ -149,11 +149,13 @@ def update_results(gold_result_dir):
             print(sql, result)            
 
 def evaluate_passk(pth, task, update_res=False):
-    eval_func = [evaluate_spider2sql]
+    # eval_func = [evaluate_spider2sql]
+    eval_func = []
     if task == "BIRD":
         gold_result_dir = "../../data/BIRD/gold_result"
         eval_func.append(evaluate_bird)
     else:
+        eval_func = [evaluate_spider2sql]
         gold_result_dir = f"../../spider2-{task}/evaluation_suite/gold/exec_result"
     if update_res:
         update_results(gold_result_dir)
